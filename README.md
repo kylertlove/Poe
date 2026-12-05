@@ -1,2 +1,2 @@
 # Poe
-Java/JOGL App
+Java/JOGL Top Down RPG Game

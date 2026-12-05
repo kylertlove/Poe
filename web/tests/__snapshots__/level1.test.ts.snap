@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Level1 seeds > matches the recorded layout for seed 1 1`] = `
+{
+  "enemyCount": 65,
+  "firstBuildingWalls": [
+    [
+      -34.5,
+      -0.5,
+      7,
+      1,
+    ],
+    [
+      -38,
+      -2,
+      1,
+      3,
+    ],
+    [
+      -31,
+      -2,
+      1,
+      3,
+    ],
+    [
+      -31,
+      -31.5,
+      8,
+      1,
+    ],
+    [
+      -35,
+      -33,
+      1,
+      3,
+    ],
+    [
+      -27,
+      -33,
+      1,
+      3,
+    ],
+  ],
+  "firstEnemies": [
+    [
+      "Grunt",
+      12,
+      -45,
+    ],
+    [
+      "Grunt",
+      2,
+      44,
+    ],
+    [
+      "Grunt",
+      43,
+      -20,
+    ],
+    [
+      "Grunt",
+      10,
+      20,
+    ],
+    [
+      "Grunt",
+      -7,
+      45,
+    ],
+  ],
+  "wallCount": 28,
+}
+`;
