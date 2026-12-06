@@ -3,6 +3,7 @@ import { Captain } from "../src/game-objects/entities/intelligent/captain";
 import { Grunt } from "../src/game-objects/entities/intelligent/grunt";
 import { Level1 } from "../src/world/levels/level1";
 import { World } from "../src/world/world";
+import { getDistance } from "../src/utils/math";
 
 const SEED = 1;
 
@@ -82,5 +83,14 @@ describe("Level1 seeds", () => {
       firstBuildingWalls: g.walls.slice(4, 10),
       firstEnemies: g.enemies.slice(0, 5),
     }).toMatchSnapshot();
+  });
+
+  it("never spawns an enemy within its view distance of the player start", () => {
+    for (const seed of [1, 7, 8, 42]) {
+      const world = World.fromLevel(new Level1(), seed);
+      for (const enemy of world.enemies.values()) {
+        expect(getDistance(world.player, enemy)).toBeGreaterThanOrEqual(enemy.viewDistance);
+      }
+    }
   });
 });

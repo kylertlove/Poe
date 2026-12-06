@@ -10,6 +10,9 @@ const PLAYER_STATS = {
 } as const;
 
 export class Player extends Entity {
+  /** True when the last update actually moved Poe, after collisions. */
+  isMoving = false;
+
   constructor(id: number, x = 0, y = 0) {
     super(id, x, y, PLAYER_STATS);
   }
@@ -30,6 +33,7 @@ export class Player extends Entity {
       ix /= len;
       iy /= len;
     }
+    this.isMoving = ix !== 0 || iy !== 0;
     this.x += ix * this.velocity * dt;
     this.y += iy * this.velocity * dt;
     this.resetMovement();

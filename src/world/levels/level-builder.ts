@@ -1,3 +1,4 @@
+import type { Point } from "../../engine/camera";
 import type { IntelligentEntity } from "../../game-objects/entities/intelligent/intelligent-entity";
 import type { Wall } from "../../game-objects/structures/wall";
 import type { Random } from "../../utils/rng";
@@ -13,6 +14,9 @@ export interface LevelBuilder {
   readonly name: string;
   /** Half the playable width and height. The border walls sit on this edge. */
   readonly halfSize: number;
-  /** Builds walls and enemies. Every object id comes from `nextId`, in build order. */
-  build(rng: Random, nextId: () => number): LevelContents;
+  /**
+   * Builds walls and enemies. Every object id comes from `nextId`, in build order.
+   * `playerStart` is where the player spawns, so enemies can avoid starting in view of it.
+   */
+  build(rng: Random, nextId: () => number, playerStart: Point): LevelContents;
 }

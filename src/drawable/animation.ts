@@ -32,4 +32,10 @@ export class Animation<T> {
   current(): T {
     return this.frames[this.index];
   }
+
+  /** Returns to the first frame, so the next movement starts from the standing pose. */
+  reset(): void {
+    this.index = 0;
+    this.elapsed = 0;
+  }
 }

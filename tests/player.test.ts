@@ -89,3 +89,21 @@ describe("Grunt and Captain stats", () => {
     expect(g.y).toBe(0);
   });
 });
+
+describe("Player isMoving", () => {
+  it("is false when there is no intent or a wall blocks the only direction", () => {
+    const p = new Player(1, 0, 0);
+    p.update(0.1, { x: 0, y: 0 });
+    expect(p.isMoving).toBe(false);
+    p.canMoveRight = false;
+    p.update(0.1, { x: 1, y: 0 });
+    expect(p.isMoving).toBe(false);
+    expect(p.x).toBe(0);
+  });
+
+  it("is true when Poe actually moves", () => {
+    const p = new Player(1, 0, 0);
+    p.update(0.1, { x: 0, y: 1 });
+    expect(p.isMoving).toBe(true);
+  });
+});

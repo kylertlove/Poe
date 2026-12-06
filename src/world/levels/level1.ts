@@ -1,3 +1,5 @@
+import type { Point } from "../../engine/camera";
+import { isNearEntity } from "../../detection/player-detector";
 import { Captain } from "../../game-objects/entities/intelligent/captain";
 import type { IntelligentEntity } from "../../game-objects/entities/intelligent/intelligent-entity";
 import { Grunt } from "../../game-objects/entities/intelligent/grunt";
@@ -16,6 +18,24 @@ const GRUNT_COUNT = 50;
 const CAPTAIN_COUNT = 15;
 
 /**
+ * Picks a random spawn inside the border, re-rolling until the enemy would not start within its
+ * own view distance of the player. Enemies never start already spotting Poe.
+ */
+function spawnOutsideView<T extends IntelligentEntity>(
+  rng: Random,
+  playerStart: Point,
+  create: (x: number, y: number) => T,
+): T {
+  for (;;) {
+    const enemy = create(
+      randomIntInRange(rng, -SPAWN_HALF, SPAWN_HALF),
+      randomIntInRange(rng, -SPAWN_HALF, SPAWN_HALF),
+    );
+    if (!isNearEntity(playerStart, enemy, enemy.viewDistance)) return enemy;
+  }
+}
+
+/**
  * Port of Java `Level1`. Border walls, random buildings, and 50 grunts and 15 captains spawned
  * inside the border. Order follows Java `init`: enemies, then walls.
  */
@@ -23,21 +43,21 @@ export class Level1 implements LevelBuilder {
   readonly name = "Level 1";
   readonly halfSize = HALF;
 
-  build(rng: Random, nextId: () => number): LevelContents {
-    const enemies = this.createEnemies(rng, nextId);
+  build(rng: Random, nextId: () => number, playerStart: Point): LevelContents {
+    const enemies = this.createEnemies(rng, nextId, playerStart);
     const walls = this.createWalls(rng, nextId);
     return { walls, enemies };
   }
 
-  private createEnemies(rng: Random, nextId: () => number): IntelligentEntity[] {
+  private createEnemies(rng: Random, nextId: () => number, playerStart: Point): IntelligentEntity[] {
     const enemies: IntelligentEntity[] = [];
     for (let i = 0; i < GRUNT_COUNT; i++) {
       const id = nextId();
-      enemies.push(new Grunt(id, randomIntInRange(rng, -SPAWN_HALF, SPAWN_HALF), randomIntInRange(rng, -SPAWN_HALF, SPAWN_HALF)));
+      enemies.push(spawnOutsideView(rng, playerStart, (x, y) => new Grunt(id, x, y)));
     }
     for (let i = 0; i < CAPTAIN_COUNT; i++) {
       const id = nextId();
-      enemies.push(new Captain(id, randomIntInRange(rng, -SPAWN_HALF, SPAWN_HALF), randomIntInRange(rng, -SPAWN_HALF, SPAWN_HALF)));
+      enemies.push(spawnOutsideView(rng, playerStart, (x, y) => new Captain(id, x, y)));
     }
     return enemies;
   }

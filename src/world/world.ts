@@ -53,7 +53,7 @@ export class World {
   /** Builds a world from a level. The same seed always gives the same level. */
   static fromLevel(level: LevelBuilder, seed: number): World {
     const world = new World({ x: 0, y: 0 }, level.halfSize);
-    const contents = level.build(mulberry32(seed), () => world.generateId());
+    const contents = level.build(mulberry32(seed), () => world.generateId(), { x: 0, y: 0 });
     for (const enemy of contents.enemies) {
       world.addEnemy(enemy);
     }

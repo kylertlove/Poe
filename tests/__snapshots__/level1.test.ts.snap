@@ -6,37 +6,37 @@ exports[`Level1 seeds > matches the recorded layout for seed 1 1`] = `
   "firstBuildingWalls": [
     [
       -34.5,
-      -0.5,
+      -4.5,
       7,
       1,
     ],
     [
       -38,
-      -2,
+      -6,
       1,
       3,
     ],
     [
       -31,
-      -2,
+      -6,
       1,
       3,
     ],
     [
       -31,
-      -31.5,
+      -35.5,
       8,
       1,
     ],
     [
       -35,
-      -33,
+      -37,
       1,
       3,
     ],
     [
       -27,
-      -33,
+      -37,
       1,
       3,
     ],
@@ -68,6 +68,6 @@ exports[`Level1 seeds > matches the recorded layout for seed 1 1`] = `
       45,
     ],
   ],
-  "wallCount": 28,
+  "wallCount": 22,
 }
 `;

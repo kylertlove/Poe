@@ -4,7 +4,7 @@ import { GuiManager } from "../gui/gui-manager";
 import type { DebugInfo } from "../gui/screens/debug-screen";
 import { Level1 } from "../world/levels/level1";
 import { type CombatInput, World } from "../world/world";
-import { type GameSprites, loadSprites } from "./assets";
+import { type GameSprites, PLAYER_ROW, PLAYER_SHEET, facingRow, loadSprites } from "./assets";
 import { Camera, type Point } from "./camera";
 import { type InputAction, Input } from "./input";
 import { FixedStepLoop } from "./loop";
@@ -80,7 +80,11 @@ export class Game {
     // The clock advances only while playing, so cooldowns pause with the game.
     this.clock.advance(dt);
     this.world.update(dt, this.readMoveIntent(), this.clock, this.readCombatInput());
-    this.sprites?.playerWalk.update(dt);
+    if (this.world.player.isMoving) {
+      this.sprites?.playerWalk.update(dt);
+    } else {
+      this.sprites?.playerWalk.reset();
+    }
     if (!this.world.player.isActive) {
       this.state = GameState.GameOver;
     }
@@ -150,8 +154,17 @@ export class Game {
       );
     }
     for (const enemy of this.world.enemies.values()) {
-      const image = enemy instanceof Captain ? sprites.captain : sprites.grunt;
-      r.drawSprite(image, enemy.x, enemy.y, enemy.width, enemy.height, enemy.rotation);
+      if (enemy instanceof Captain) {
+        const { frameWidth, frameHeight } = PLAYER_SHEET;
+        r.drawSprite(sprites.playerSheet, enemy.x, enemy.y, enemy.width, enemy.height, enemy.rotation, {
+          sx: 0,
+          sy: PLAYER_ROW.down * frameHeight,
+          sw: frameWidth,
+          sh: frameHeight,
+        });
+      } else {
+        r.drawSprite(sprites.grunt, enemy.x, enemy.y, enemy.width, enemy.height, enemy.rotation);
+      }
     }
     const weapons = this.world.weapons;
     for (const shot of weapons.activeProjectiles()) {
@@ -174,7 +187,14 @@ export class Game {
       );
     }
     const p = this.world.player;
-    r.drawSprite(sprites.playerWalk.current(), p.x, p.y, p.width, p.height, p.rotation);
+    const { frameWidth, frameHeight } = PLAYER_SHEET;
+    const column = sprites.playerWalk.current();
+    r.drawSprite(sprites.playerSheet, p.x, p.y, (p.height * frameWidth) / frameHeight, p.height, 0, {
+      sx: column * frameWidth,
+      sy: facingRow(p.rotation) * frameHeight,
+      sw: frameWidth,
+      sh: frameHeight,
+    });
     r.drawLight(this.light);
 
     if (this.debug) {

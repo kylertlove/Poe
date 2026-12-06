@@ -56,6 +56,7 @@ export class Renderer {
     w: number,
     h: number,
     rotationDeg: number,
+    src?: { sx: number; sy: number; sw: number; sh: number },
   ): void {
     const { ctx } = this;
     const center = this.camera.worldToScreen(x, y);
@@ -63,7 +64,13 @@ export class Renderer {
     ctx.save();
     ctx.translate(center.x, center.y);
     ctx.rotate((rotationDeg * Math.PI) / 180);
-    ctx.drawImage(image, (-w * s) / 2, (-h * s) / 2, w * s, h * s);
+    const dx = (-w * s) / 2;
+    const dy = (-h * s) / 2;
+    if (src) {
+      ctx.drawImage(image, src.sx, src.sy, src.sw, src.sh, dx, dy, w * s, h * s);
+    } else {
+      ctx.drawImage(image, dx, dy, w * s, h * s);
+    }
     ctx.restore();
   }
 
